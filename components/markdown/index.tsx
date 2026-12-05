@@ -42,7 +42,7 @@ export default function Markdown({ children, className, images = [] }: { childre
                     pre: Code,
                     img: ({ node: _, src, ...props }) => {
                         const meta = typeof src === 'string' ? imageByUrl.get(src) : undefined;
-                        return <Img {...props} src={src} width={meta?.width || props.width} height={meta?.height || props.height} blurhash={meta?.blurhash || undefined} />;
+                        return <Img {...props} src={src} width={meta?.width || props.width} height={meta?.height || props.height} placeholder={meta?.placeholder} />;
                     },
                     h1: 'h2',
                     a: ({ node: _, ...props }) => {

@@ -1,17 +1,22 @@
 import dayjs from 'dayjs';
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
+import { thumbHashToDataURL } from 'thumbhash';
 
 import { pool } from '@/lib/db';
 import { truncate } from '@/lib/utils';
 
 const REVALIDATE_SECONDS = 60 * 10;
 
-export type ImageMeta = {
+type ImageRow = {
     url: string;
     width: number | null;
     height: number | null;
-    blurhash: string | null;
+    thumbhash: string | null;
+};
+
+export type ImageMeta = ImageRow & {
+    placeholder?: string;
 };
 
 export type PostProps = {
@@ -52,11 +57,25 @@ function extractImageUrls(content: string, cover?: string) {
     return urls;
 }
 
-export async function getContentImages(content: string, cover?: string) {
+function decodeThumbHash(hash: string | null): string | undefined {
+    if (!hash) return undefined;
+    try {
+        const bytes = Buffer.from(hash, 'base64');
+        if (bytes.length < 5) return undefined;
+        return thumbHashToDataURL(bytes);
+    } catch {
+        return undefined;
+    }
+}
+
+export async function getContentImages(content: string, cover?: string): Promise<ImageMeta[]> {
     const urls = extractImageUrls(content, cover);
     if (urls.length === 0) return [];
-    const { rows } = await pool.query<ImageMeta>('SELECT url, width, height, blurhash FROM images WHERE url = ANY($1)', [urls]);
-    return rows;
+    const { rows } = await pool.query<ImageRow>('SELECT url, width, height, thumbhash FROM images WHERE url = ANY($1)', [urls]);
+    return rows.map(row => ({
+        ...row,
+        placeholder: decodeThumbHash(row.thumbhash),
+    }));
 }
 
 async function queryPosts(): Promise<PostProps[]> {

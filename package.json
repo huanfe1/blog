@@ -61,6 +61,6 @@
     "dependencies": {
         "@vercel/functions": "^3.9.11",
         "pg": "^8.23.1",
-        "react-blurhash": "^0.3.0"
+        "thumbhash": "^0.1.1"
     }
 }

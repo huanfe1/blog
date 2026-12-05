@@ -11,7 +11,7 @@ export default function Header({ post }: { post: PostProps }) {
 
     return (
         <header>
-            {post.cover && <Cover src={post.cover} alt={post.title} width={width} height={height} blurhash={cover?.blurhash || undefined} />}
+            {post.cover && <Cover src={post.cover} alt={post.title} width={width} height={height} placeholder={cover?.placeholder} />}
             <h1 className="text-3xl font-bold">{post.title}</h1>
             <div className="my-3 opacity-60">
                 <time dateTime={post.date}>{post.date}</time>

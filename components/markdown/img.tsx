@@ -3,7 +3,6 @@
 import clsx from 'clsx';
 import type { Dispatch, ImgHTMLAttributes, RefObject, SetStateAction } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { BlurhashCanvas } from 'react-blurhash';
 import { createPortal } from 'react-dom';
 
 type ImgProps = {
@@ -74,7 +73,7 @@ function Mask({ props, setStatus, imgRef }: ImgProps) {
 }
 
 type BlogImgProps = ImgHTMLAttributes<HTMLImageElement> & {
-    blurhash?: string;
+    placeholder?: string;
 };
 
 function toPositiveNumber(value: ImgHTMLAttributes<HTMLImageElement>['width']) {
@@ -82,7 +81,7 @@ function toPositiveNumber(value: ImgHTMLAttributes<HTMLImageElement>['width']) {
     return Number.isFinite(number) && number > 0 ? number : undefined;
 }
 
-export default function Img({ blurhash, style, width, height, className, alt, ...props }: BlogImgProps) {
+export default function Img({ placeholder, style, width, height, className, alt, ...props }: BlogImgProps) {
     const [status, setStatus] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const imgRef = useRef<HTMLImageElement>(null);
@@ -96,7 +95,13 @@ export default function Img({ blurhash, style, width, height, className, alt, ..
     return (
         <>
             <span className={clsx('relative mx-auto my-[2em] block w-fit max-w-full overflow-hidden rounded shadow', status && 'invisible')}>
-                {blurhash && <BlurhashCanvas hash={blurhash} width={32} height={32} aria-hidden className="absolute inset-0 h-full w-full" />}
+                {placeholder && (
+                    <span
+                        aria-hidden
+                        className={clsx('pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-500', loaded && 'opacity-0 delay-500')}
+                        style={{ backgroundImage: `url(${placeholder})` }}
+                    />
+                )}
                 <img
                     {...props}
                     alt={alt || 'image'}
@@ -105,8 +110,8 @@ export default function Img({ blurhash, style, width, height, className, alt, ..
                     height={numericHeight}
                     className={clsx(
                         'relative h-auto max-w-full',
-                        blurhash && 'transition-opacity duration-500',
-                        blurhash && !loaded && 'opacity-0',
+                        placeholder && 'transition-opacity duration-500',
+                        placeholder && !loaded && 'opacity-0',
                         !status && 'cursor-zoom-in',
                         className,
                     )}
