@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { metadata } from '@/app/layout';
 import Comment from '@/components/common/comment';
 import Markdown from '@/components/markdown';
 import { type PostProps, getAllPosts, getContentImages } from '@/lib/data';
@@ -19,7 +18,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
     return {
         title: post.title,
         description: post.summary,
-        keywords: [...(metadata.keywords as string[]), ...(post.tags ? post.tags : [])],
+        keywords: [...config.keywords, ...(post.tags ? post.tags : [])],
         openGraph: {
             title: post.title,
             description: post.summary,

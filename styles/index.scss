@@ -5,7 +5,6 @@
 @tailwind utilities;
 
 @include meta.load-css('highlight.scss');
-@include meta.load-css('article.scss');
 
 @layer base {
     html {

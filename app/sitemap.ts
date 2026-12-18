@@ -1,6 +1,6 @@
 import { config } from '@/blog.config';
 import dayjs from 'dayjs';
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 import { type PostProps, getAllPosts } from '@/lib/data';
 
