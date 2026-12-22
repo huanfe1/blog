@@ -3,6 +3,13 @@
     "version": "1.0.0",
     "private": true,
     "license": "MIT",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": ">=12",
+            "onFail": "download"
+        }
+    },
     "description": "Huanfei's blog",
     "scripts": {
         "build": "next build",
