@@ -2,8 +2,10 @@
 
 import clsx from 'clsx';
 import type { Dispatch, ImgHTMLAttributes, RefObject, SetStateAction } from 'react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+
+import FadeImg from '@/components/common/fade-img';
 
 type ImgProps = {
     props: ImgHTMLAttributes<HTMLImageElement>;
@@ -83,44 +85,26 @@ function toPositiveNumber(value: ImgHTMLAttributes<HTMLImageElement>['width']) {
 
 export default function Img({ placeholder, style, width, height, className, alt, ...props }: BlogImgProps) {
     const [status, setStatus] = useState(false);
-    const [loaded, setLoaded] = useState(false);
     const imgRef = useRef<HTMLImageElement>(null);
     const numericWidth = toPositiveNumber(width);
     const numericHeight = toPositiveNumber(height);
 
-    useLayoutEffect(() => {
-        setLoaded(imgRef.current?.complete ?? false);
-    }, [props.src]);
-
     return (
         <>
             <span className={clsx('relative mx-auto my-[2em] block w-fit max-w-full overflow-hidden rounded shadow', status && 'invisible')}>
-                {placeholder && (
-                    <span
-                        aria-hidden
-                        className={clsx('pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-500', loaded && 'opacity-0 delay-500')}
-                        style={{ backgroundImage: `url(${placeholder})` }}
-                    />
-                )}
-                <img
+                <FadeImg
                     {...props}
                     alt={alt || 'image'}
                     ref={imgRef}
                     width={numericWidth}
                     height={numericHeight}
-                    className={clsx(
-                        'relative h-auto max-w-full',
-                        placeholder && 'transition-opacity duration-500',
-                        placeholder && !loaded && 'opacity-0',
-                        !status && 'cursor-zoom-in',
-                        className,
-                    )}
+                    placeholder={placeholder}
+                    className={clsx('relative h-auto max-w-full', !status && 'cursor-zoom-in', className)}
                     style={{
                         ...style,
                         aspectRatio: numericWidth && numericHeight ? `${numericWidth} / ${numericHeight}` : undefined,
                     }}
                     onClick={() => setStatus(true)}
-                    onLoad={() => setLoaded(true)}
                     loading="lazy"
                 />
             </span>

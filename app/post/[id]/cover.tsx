@@ -1,7 +1,4 @@
-'use client';
-
-import clsx from 'clsx';
-import { useLayoutEffect, useRef, useState } from 'react';
+import FadeImg from '@/components/common/fade-img';
 
 type CoverProps = {
     src: string;
@@ -12,34 +9,19 @@ type CoverProps = {
 };
 
 export default function Cover({ src, alt, width, height, placeholder }: CoverProps) {
-    const imgRef = useRef<HTMLImageElement>(null);
-    const [loaded, setLoaded] = useState(false);
-
-    useLayoutEffect(() => {
-        setLoaded(imgRef.current?.complete ?? false);
-    }, [src]);
-
     return (
         <div
             className="relative mb-8 aspect-video overflow-hidden rounded bg-stone-200/75 shadow dark:bg-stone-700/25"
             style={{ aspectRatio: width && height ? `${width} / ${height}` : undefined }}
         >
-            {placeholder && (
-                <span
-                    aria-hidden
-                    className={clsx('pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-500', loaded && 'opacity-0 delay-500')}
-                    style={{ backgroundImage: `url(${placeholder})` }}
-                />
-            )}
-            <img
-                ref={imgRef}
+            <FadeImg
                 src={src}
                 alt={alt}
                 width={width}
                 height={height}
+                placeholder={placeholder}
                 fetchPriority="high"
-                className={clsx('absolute inset-0 h-full w-full object-cover transition-opacity duration-500', placeholder && !loaded ? 'opacity-0' : 'opacity-100')}
-                onLoad={() => setLoaded(true)}
+                className="absolute inset-0 h-full w-full object-cover"
             />
         </div>
     );
