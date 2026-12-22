@@ -1,7 +1,7 @@
-import { config } from '@/blog.config';
 import dayjs from 'dayjs';
 import type { MetadataRoute } from 'next';
 
+import { config } from '@/blog.config';
 import { type PostProps, getAllPosts } from '@/lib/data';
 
 export const revalidate = 600;

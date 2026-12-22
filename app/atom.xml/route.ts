@@ -1,4 +1,3 @@
-import { config } from '@/blog.config';
 import dayjs from 'dayjs';
 import { Feed } from 'feed';
 import { toHtml } from 'hast-util-to-html';
@@ -8,6 +7,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 
+import { config } from '@/blog.config';
 import { getAllPosts, getLastUpdateDate } from '@/lib/data';
 
 export const revalidate = 600;

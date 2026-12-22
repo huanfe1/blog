@@ -1,6 +1,6 @@
-import { config } from '@/blog.config';
 import type { Metadata } from 'next';
 
+import { config } from '@/blog.config';
 import Analytics from '@/components/layout/analytics';
 import Header from '@/components/layout/header';
 import Top from '@/components/layout/top';

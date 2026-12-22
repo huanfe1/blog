@@ -1,8 +1,9 @@
 'use client';
 
-import { config } from '@/blog.config';
 import Giscus from '@giscus/react';
 import { useTheme } from 'next-themes';
+
+import { config } from '@/blog.config';
 
 export default function Comment({ className }: { className?: string }) {
     const { resolvedTheme } = useTheme();

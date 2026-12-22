@@ -1,5 +1,6 @@
-import { config } from '@/blog.config';
 import Link from 'next/link';
+
+import { config } from '@/blog.config';
 
 import Color from './color';
 

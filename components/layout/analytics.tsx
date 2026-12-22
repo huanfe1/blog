@@ -1,5 +1,6 @@
-import { config } from '@/blog.config';
 import Script from 'next/script';
+
+import { config } from '@/blog.config';
 
 export default function Analytics() {
     if (!config.analytics) return null;

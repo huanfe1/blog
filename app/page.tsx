@@ -1,7 +1,7 @@
-import { config } from '@/blog.config';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { config } from '@/blog.config';
 import Markdown from '@/components/markdown';
 import { getContentImages, getPage } from '@/lib/data';
 

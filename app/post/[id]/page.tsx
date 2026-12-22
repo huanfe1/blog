@@ -1,8 +1,8 @@
-import { config } from '@/blog.config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { config } from '@/blog.config';
 import Comment from '@/components/common/comment';
 import Markdown from '@/components/markdown';
 import { type PostProps, getAllPosts, getContentImages } from '@/lib/data';
