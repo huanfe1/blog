@@ -43,14 +43,6 @@ header nav > * {
     }
 }
 
-#code code::-webkit-scrollbar {
-    @apply h-1;
-}
-
-#code code::-webkit-scrollbar-thumb {
-    @apply rounded-2xl bg-zinc-200 dark:bg-zinc-800;
-}
-
 html {
     background-color: #fafafa;
 }
