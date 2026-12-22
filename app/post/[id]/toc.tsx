@@ -38,7 +38,7 @@ export default function Toc({ content }: TocProps) {
     };
 
     return (
-        <ul className="sticky top-[150px] max-h-72 max-w-[200px] scroll-hidden space-y-1 overflow-x-hidden overflow-y-auto text-sm">
+        <ul className="sticky top-37.5 max-h-72 max-w-50 scrollbar-none space-y-1 overflow-x-hidden overflow-y-auto text-sm">
             {content.map(link => (
                 <li key={link.id} data-id={link.id} className="truncate">
                     <span
