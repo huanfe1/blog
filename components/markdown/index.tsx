@@ -47,7 +47,7 @@ export default function Markdown({ children, className, images = [] }: { childre
                     h1: 'h2',
                     a: ({ node: _, ...props }) => {
                         if (props.href?.startsWith('#')) return <Link href={props.href || ''} {...props} />;
-                        return <Link href={props.href || ''} {...props} target="_blank" />;
+                        return <Link href={props.href || ''} {...props} />;
                     },
                 }}
             >

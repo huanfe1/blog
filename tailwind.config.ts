@@ -1,4 +1,5 @@
-import { getIconCollections, iconsPlugin } from '@egoist/tailwindcss-icons';
+import { iconsPlugin } from '@egoist/tailwindcss-icons';
+import mingcute from '@iconify-json/mingcute/icons.json';
 import typography from '@tailwindcss/typography';
 import type { Config } from 'tailwindcss';
 
@@ -6,7 +7,7 @@ const config: Config = {
     content: ['./components/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'],
     plugins: [
         iconsPlugin({
-            collections: getIconCollections(['mingcute']),
+            collections: { mingcute },
         }),
         typography(),
     ],

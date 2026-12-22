@@ -7,18 +7,26 @@ import { createPortal } from 'react-dom';
 
 import FadeImg from '@/components/common/fade-img';
 
+type Origin = {
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+};
+
 type ImgProps = {
     props: ImgHTMLAttributes<HTMLImageElement>;
     setStatus: Dispatch<SetStateAction<boolean>>;
     imgRef: RefObject<HTMLImageElement>;
+    origin: Origin;
 };
 
-function Mask({ props, setStatus, imgRef }: ImgProps) {
+function Mask({ props, setStatus, imgRef, origin }: ImgProps) {
     const duration = 300;
+    const { top, left, width, height } = origin;
 
     const [opacity, setOpacity] = useState(0);
     const [transform, setTransform] = useState('');
-    const { top, left, width, height } = imgRef.current.getBoundingClientRect();
 
     const calcTransfrom = () => {
         window.requestAnimationFrame(() => {
@@ -85,6 +93,7 @@ function toPositiveNumber(value: ImgHTMLAttributes<HTMLImageElement>['width']) {
 
 export default function Img({ placeholder, style, width, height, className, alt, ...props }: BlogImgProps) {
     const [status, setStatus] = useState(false);
+    const [origin, setOrigin] = useState<Origin | null>(null);
     const imgRef = useRef<HTMLImageElement>(null);
     const numericWidth = toPositiveNumber(width);
     const numericHeight = toPositiveNumber(height);
@@ -104,11 +113,16 @@ export default function Img({ placeholder, style, width, height, className, alt,
                         ...style,
                         aspectRatio: numericWidth && numericHeight ? `${numericWidth} / ${numericHeight}` : undefined,
                     }}
-                    onClick={() => setStatus(true)}
+                    onClick={() => {
+                        const rect = imgRef.current?.getBoundingClientRect();
+                        if (!rect) return;
+                        setOrigin({ top: rect.top, left: rect.left, width: rect.width, height: rect.height });
+                        setStatus(true);
+                    }}
                     loading="lazy"
                 />
             </span>
-            {status && <Mask props={{ ...props, alt, src: props.src }} setStatus={setStatus} imgRef={imgRef as RefObject<HTMLImageElement>} />}
+            {status && origin && <Mask props={{ ...props, alt, src: props.src }} setStatus={setStatus} imgRef={imgRef as RefObject<HTMLImageElement>} origin={origin} />}
         </>
     );
 }
