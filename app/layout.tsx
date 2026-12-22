@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import Analytics from '@/components/layout/analytics';
 import Header from '@/components/layout/header';
 import Top from '@/components/layout/top';
-import '@/styles/index.scss';
+import '@/styles/index.css';
 
 import { Providers } from './providers';
 

@@ -72,7 +72,7 @@ export default async function Post({ params }) {
             </article>
             <Link href="/posts" className="mt-5 flex w-fit items-center opacity-70 hover:underline">
                 <span>返回文章页</span>
-                <span className="i-mingcute-arrow-left-up-line ml-1 translate-y-[1px] text-lg"></span>
+                <span className="ml-1 i-mingcute-arrow-left-up-line translate-y-[1px] text-lg"></span>
             </Link>
             <Comment className="mt-10" />
         </>

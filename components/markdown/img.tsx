@@ -67,7 +67,7 @@ function Mask({ props, setStatus, imgRef, origin }: ImgProps) {
             <img
                 alt={props.alt || 'image'}
                 src={props.src}
-                className="absolute z-30 rounded transition-transform"
+                className="absolute z-30 rounded-sm transition-transform"
                 style={{
                     transitionDuration: `${duration}ms`,
                     top: top + window.scrollY,
@@ -100,7 +100,7 @@ export default function Img({ placeholder, style, width, height, className, alt,
 
     return (
         <>
-            <span className={clsx('relative mx-auto my-[2em] block w-fit max-w-full overflow-hidden rounded shadow', status && 'invisible')}>
+            <span className={clsx('relative mx-auto my-[2em] block w-fit max-w-full overflow-hidden rounded-sm shadow-sm', status && 'invisible')}>
                 <FadeImg
                     {...props}
                     alt={alt || 'image'}

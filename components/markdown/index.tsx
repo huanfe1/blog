@@ -17,12 +17,12 @@ const articleClassName = cn(
     'prose max-w-none dark:prose-invert',
     'prose-p:leading-8 prose-img:mx-auto prose-img:my-0',
     // 超链接样式
-    'prose-a:text-inherit hover:prose-a:opacity-70',
+    'prose-a:text-inherit prose-a:hover:opacity-70',
     // 分割线样式
     'prose-hr:mx-auto prose-hr:w-80',
     // 行代码块
     'prose-code:before:content-none prose-code:after:content-none',
-    'prose-code:rounded prose-code:bg-zinc-200 prose-code:px-2 prose-code:py-1 dark:prose-code:bg-zinc-800',
+    'prose-code:rounded-sm prose-code:bg-zinc-200 prose-code:px-2 prose-code:py-1 prose-code:dark:bg-zinc-800',
 );
 
 export default function Markdown({ children, className, images = [] }: { children: string; className?: string; images?: ImageMeta[] }) {

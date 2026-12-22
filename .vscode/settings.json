@@ -1,7 +1,6 @@
 {
-    "scss.lint.unknownAtRules": "ignore",
     "workbench.editor.customLabels.patterns": {
         "**/app/**/page.tsx": "${dirname} - page",
         "**/app/**/layout.tsx": "${dirname} - layout"
-    },
+    }
 }

@@ -1,15 +1,15 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+    - package-ecosystem: 'npm'
+      directory: '/'
+      schedule:
+          interval: 'monthly'
 
-    groups:
-      minor-and-patch:
-        patterns:
-          - "*"
+      ignore:
+          - dependency-name: '*'
+            update-types: ['version-update:semver-major']
+
+      groups:
+          minor-and-patch:
+              patterns:
+                  - '*'

@@ -11,18 +11,10 @@ type CoverProps = {
 export default function Cover({ src, alt, width, height, placeholder }: CoverProps) {
     return (
         <div
-            className="relative mb-8 aspect-video overflow-hidden rounded bg-stone-200/75 shadow dark:bg-stone-700/25"
+            className="relative mb-8 aspect-video overflow-hidden rounded-sm bg-stone-200/75 shadow-sm dark:bg-stone-700/25"
             style={{ aspectRatio: width && height ? `${width} / ${height}` : undefined }}
         >
-            <FadeImg
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                placeholder={placeholder}
-                fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-cover"
-            />
+            <FadeImg src={src} alt={alt} width={width} height={height} placeholder={placeholder} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         </div>
     );
 }

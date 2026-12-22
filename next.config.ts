@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
     reactStrictMode: true,
     devIndicators: false,
     serverExternalPackages: ['pg'],
+    turbopack: {
+        rules: {
+            '*.css': {
+                loaders: ['@tailwindcss/turbopack'],
+            },
+        },
+    },
     async redirects() {
         return [
             {
