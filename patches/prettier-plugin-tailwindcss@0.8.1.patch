@@ -1,0 +1,15 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 6d6c68a0f9ca97da614e8a2da87e87dedb2597f8..715ffccd4358d6411bd49ac60f22168866524021 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -386,7 +386,9 @@ function findEnabledPlugin(options, name) {
+ 			if (!plugin.name) continue;
+ 			plugin = plugin.name;
+ 		}
+-		if (plugin === name || isAbsolute(plugin) && plugin.includes(name) && maybeResolve(name) === plugin) return loadIfExists(name);
++		const pluginSlashed = plugin.replace(/\\/g, "/");
++		const resolvedSlashed = maybeResolve(name)?.replace(/\\/g, "/") ?? null;
++		if (plugin === name || (isAbsolute(plugin) && pluginSlashed.includes(name) && resolvedSlashed === pluginSlashed)) return loadIfExists(name);
+ 	}
+ }
+ async function loadTailwindCSS({ options, opts }) {

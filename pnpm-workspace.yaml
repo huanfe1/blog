@@ -2,3 +2,5 @@ allowBuilds:
     '@parcel/watcher': true
     es5-ext: true
     unrs-resolver: true
+patchedDependencies:
+    prettier-plugin-tailwindcss@0.8.1: patches/prettier-plugin-tailwindcss@0.8.1.patch

@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  prettier-plugin-tailwindcss@0.8.1: ed50512b65fe0c6b4b96da6cfdeea4de66c4a163c31b9b2cb040afce82259a15
+
 importers:
 
   .:
@@ -86,7 +89,7 @@ importers:
         version: 3.9.9
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
-        version: 0.8.1(@trivago/prettier-plugin-sort-imports@5.2.2(prettier@3.9.9)(supports-color@7.2.0))(prettier@3.9.9)
+        version: 0.8.1(patch_hash=ed50512b65fe0c6b4b96da6cfdeea4de66c4a163c31b9b2cb040afce82259a15)(@trivago/prettier-plugin-sort-imports@5.2.2(prettier@3.9.9)(supports-color@7.2.0))(prettier@3.9.9)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -5929,7 +5932,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-tailwindcss@0.8.1(@trivago/prettier-plugin-sort-imports@5.2.2(prettier@3.9.9)(supports-color@7.2.0))(prettier@3.9.9):
+  prettier-plugin-tailwindcss@0.8.1(patch_hash=ed50512b65fe0c6b4b96da6cfdeea4de66c4a163c31b9b2cb040afce82259a15)(@trivago/prettier-plugin-sort-imports@5.2.2(prettier@3.9.9)(supports-color@7.2.0))(prettier@3.9.9):
     dependencies:
       prettier: 3.9.9
     optionalDependencies:
