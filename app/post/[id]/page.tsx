@@ -64,9 +64,9 @@ export default async function Post({ params }) {
                         {post.content}
                     </Markdown>
                     {!!headingItems.length && (
-                        <div className="absolute top-0 hidden h-full translate-x-[885px] xl:block">
+                        <aside className="absolute top-0 hidden h-full translate-x-[885px] xl:block">
                             <Toc content={headingItems} />
-                        </div>
+                        </aside>
                     )}
                 </div>
             </article>
