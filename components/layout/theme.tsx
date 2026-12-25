@@ -2,7 +2,7 @@
 
 import { useTheme } from 'next-themes';
 
-export default function Color() {
+export default function Theme() {
     const { setTheme, systemTheme, resolvedTheme } = useTheme();
     const click = () => {
         const toTheme = resolvedTheme === 'dark' ? 'light' : 'dark';

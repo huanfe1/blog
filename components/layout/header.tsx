@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { config } from '@/blog.config';
 
-import Color from './color';
+import Theme from './theme';
 
 export default function Header() {
     return (
@@ -27,7 +27,7 @@ export default function Header() {
                 <a aria-label="RSS" href="/atom.xml" target="_blank">
                     <span className="i-mingcute-rss-2-fill" aria-hidden></span>
                 </a>
-                <Color />
+                <Theme />
             </nav>
         </header>
     );
